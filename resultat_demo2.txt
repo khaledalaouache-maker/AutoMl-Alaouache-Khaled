@@ -1,0 +1,166 @@
+=== AutoML Demo with H2O ===
+1. Loading dataset from Housing.csv...
+Dataset shape: (546, 12)
+Target distribution:
+target
+50000     17
+60000     17
+70000     12
+52000      9
+45000      9
+          ..
+107500     1
+113750     1
+82500      1
+91500      1
+94000      1
+Name: count, Length: 219, dtype: int64
+
+2. Initializing H2O...
+Checking whether there is an H2O instance running at http://localhost:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         06 secs
+H2O_cluster_timezone:       +01:00
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.9
+H2O_cluster_version_age:    1 month and 10 days
+H2O_cluster_name:           lenovo
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    1.753 Gb
+H2O_cluster_total_cores:    8
+H2O_cluster_allowed_cores:  8
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://localhost:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.14.2 final
+--------------------------  -----------------------------
+Parse progress: |████████████████████████████████████████████████████████████████ (done)| 100%
+
+3. Setting up AutoML...
+Features: 11
+Target: target
+Training set: 426 rows
+Test set: 120 rows
+
+4. Running AutoML (this may take a few minutes)...
+AutoML progress: |                                                               |   0%
+17:33:22.254: Project: AutoML_1_20260103_173322
+17:33:22.256: 5-fold cross-validation will be used.
+17:33:22.257: Setting stopping tolerance adaptively based on the training frame: 0.04845015831115092
+17:33:22.257: Build control seed: 42
+17:33:22.258: training frame: Frame key: AutoML_1_20260103_173322_training_py_2_sid_a07e    cols: 12    rows: 426  chunks: 1    size: 8750  checksum: -1042709031312087756
+17:33:22.258: validation frame: NULL
+17:33:22.259: leaderboard frame: NULL
+17:33:22.259: blending frame: NULL
+17:33:22.259: response column: target
+17:33:22.259: fold column: null
+17:33:22.260: weights column: null
+17:33:22.272: AutoML: XGBoost is not available; skipping it.
+17:33:22.277: Loading execution steps: [{XGBoost : [def_2 (1g, 10w), def_1 (2g, 10w), def_3 (3g, 10w), grid_1 (4g, 90w), lr_search (7g, 30w)]}, {GLM : [def_1 (1g, 10w)]}, {DRF : [def_1 (2g, 10w), XRT (3g, 10w)]}, {GBM : [def_5 (1g, 10w), def_2 (2g, 10w), def_3 (2g, 10w), def_4 (2g, 10w), def_1 (3g, 10w), grid_1 (4g, 60w), lr_annealing (7g, 10w)]}, {DeepLearning : [def_1 (3g, 10w), grid_1 (4g, 30w), grid_2 (5g, 30w), grid_3 (5g, 30w)]}, {completion : [resume_best_grids (6g, 60w)]}, {StackedEnsemble : [monotonic (9g, 10w), best_of_family_xglm (10g, 10w), all_xglm 
+(10g, 10w)]}]
+17:33:22.298: Disabling Algo: XGBoost as requested by the user.
+17:33:22.298: AutoML job created: 2026.01.03 17:33:22.226
+17:33:22.299: AutoML build started: 2026.01.03 17:33:22.299
+17:33:22.313: AutoML: starting GLM_1_AutoML_1_20260103_173322 model training
+
+AutoML progress: |▍                                                              |   0%
+17:33:23.170: New leader: GLM_1_AutoML_1_20260103_173322, rmse: 26681.58366111772
+17:33:23.170: AutoML: starting GBM_1_AutoML_1_20260103_173322 model training     
+
+AutoML progress: |█▍                                                             |   2%
+17:33:24.350: New leader: GBM_1_AutoML_1_20260103_173322, rmse: 19031.738505997673
+17:33:24.355: AutoML: starting DRF_1_AutoML_1_20260103_173322 model training      
+
+AutoML progress: |██▋                                                            |   4%
+17:33:25.484: New leader: DRF_1_AutoML_1_20260103_173322, rmse: 16449.00945253422
+17:33:25.486: AutoML: starting GBM_2_AutoML_1_20260103_173322 model training
+
+AutoML progress: |████▋                                                          |   7%
+17:33:26.526: New leader: GBM_2_AutoML_1_20260103_173322, rmse: 16383.404832357231
+17:33:26.529: AutoML: starting GBM_3_AutoML_1_20260103_173322 model training
+
+AutoML progress: |██████                                                         |   9%
+17:33:27.505: AutoML: starting GBM_4_AutoML_1_20260103_173322 model training
+
+AutoML progress: |███████▉                                                       |  12%
+17:33:28.323: New leader: GBM_4_AutoML_1_20260103_173322, rmse: 16321.572862284127
+17:33:28.325: AutoML: starting XRT_1_AutoML_1_20260103_173322 model training
+
+AutoML progress: |██████████▎                                                    |  16%
+17:33:29.470: AutoML: starting GBM_5_AutoML_1_20260103_173322 model training
+17:33:30.60: AutoML: starting DeepLearning_1_AutoML_1_20260103_173322 model training
+
+AutoML progress: |███████████████████████████▎                                   |  43%
+17:33:41.151: AutoML: starting GBM_grid_1_AutoML_1_20260103_173322 hyperparameter search
+17:33:41.775: No base models, due to timeouts or the exclude_algos option. Skipping StackedEnsemble 'monotonic'.
+17:33:41.795: AutoML: starting StackedEnsemble_BestOfFamily_1_AutoML_1_20260103_173322 model training
+
+AutoML progress: |████████████████████████████▋                                  |  45%
+17:33:43.381: New leader: StackedEnsemble_BestOfFamily_1_AutoML_1_20260103_173322, rmse: 15992.224013194182
+17:33:43.387: AutoML: starting StackedEnsemble_AllModels_1_AutoML_1_20260103_173322 model training
+
+AutoML progress: |███████████████████████████████████████████████████████████████ (done)| 100%
+
+17:33:45.487: Actual modeling steps: [{GLM : [def_1 (1g, 10w)]}, {GBM : [def_5 (1g, 10w)]}, {DRF : [def_1 (2g, 10w)]}, {GBM : [def_2 (2g, 10w), def_3 (2g, 10w), def_4 (2g, 10w)]}, {DRF : [XRT (3g, 10w)]}, {GBM : [def_1 (3g, 10w)]}, {DeepLearning : [def_1 (3g, 10w)]}, {GBM : [grid_1 (4g, 60w)]}, {StackedEnsemble : [best_of_family_xglm (10g, 10w), all_xglm (10g, 10w)]}]
+17:33:45.487: AutoML build stopped: 2026.01.03 17:33:45.487
+17:33:45.487: AutoML build done: built 10 models
+17:33:45.487: AutoML duration: 23.188 sec
+
+
+5. AutoML Results:
+
+Leaderboard (Top Models):
+model_id                                                    rmse          mse      mae     rmsle    mean_residual_deviance
+StackedEnsemble_BestOfFamily_1_AutoML_1_20260103_173322  15992.2  2.55751e+08  11721    0.224242               2.55751e+08
+StackedEnsemble_AllModels_1_AutoML_1_20260103_173322     16097.6  2.59131e+08  11838.1  0.225943               2.59131e+08
+GBM_4_AutoML_1_20260103_173322                           16321.6  2.66394e+08  11905.2  0.227759               2.66394e+08
+GBM_2_AutoML_1_20260103_173322                           16383.4  2.68416e+08  11914.5  0.229197               2.68416e+08
+DRF_1_AutoML_1_20260103_173322                           16449    2.7057e+08   11897.9  0.230518               2.7057e+08
+GBM_5_AutoML_1_20260103_173322                           16455    2.70765e+08  11856.9  0.231383               2.70765e+08
+GBM_3_AutoML_1_20260103_173322                           16524.8  2.73068e+08  11937.3  0.230656               2.73068e+08
+GBM_grid_1_AutoML_1_20260103_173322_model_1              16831.3  2.83293e+08  12059.5  0.233629               2.83293e+08
+DeepLearning_1_AutoML_1_20260103_173322                  16986.5  2.88543e+08  12527.7  0.236239               2.88543e+08
+XRT_1_AutoML_1_20260103_173322                           17882.7  3.19791e+08  13238.4  0.263095               3.19791e+08
+[10 rows x 6 columns]
+
+
+Best Model: StackedEnsemble_BestOfFamily_1_AutoML_1_20260103_173322
+
+6. Making predictions...
+stackedensemble prediction progress: |███████████████████████████████████████████ (done)| 100%
+Predictions sample:
+  predict
+ 103151
+  42047.4
+  62490.2
+  43017.3
+  67324.8
+  42845.6
+  47102.9
+  35873.2
+  53755.5
+  62247.4
+[10 rows x 1 column]
+
+
+7. Model Performance:
+ModelMetricsRegressionGLM: stackedensemble
+** Reported on test data. **
+
+MSE: 219172199.08223778
+RMSE: 14804.465511535287
+MAE: 11251.2156490991
+RMSLE: 0.21976160887259558
+Mean Residual Deviance: 219172199.08223778
+R^2: 0.6913536685034689
+Null degrees of freedom: 119
+Residual degrees of freedom: 115
+Null deviance: 85603005159.82753
+Residual deviance: 26300663889.868534
+AIC: 2657.1894410879536
+
+8. Shutting down H2O...
+H2O session _sid_a07e closed.
+
+=== AutoML Complete ===

@@ -1,0 +1,184 @@
+=== AutoML Demo with H2O ===
+1. Creating sample dataset...
+Dataset shape: (1000, 21)
+Target distribution:
+target
+0    502
+1    498
+Name: count, dtype: int64
+
+2. Initializing H2O...
+Checking whether there is an H2O instance running at http://localhost:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         18 secs
+H2O_cluster_timezone:       +01:00
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.9
+H2O_cluster_version_age:    1 month and 10 days
+H2O_cluster_name:           lenovo
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    1.753 Gb
+H2O_cluster_total_cores:    8
+H2O_cluster_allowed_cores:  8
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://localhost:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.14.2 final
+--------------------------  -----------------------------
+Parse progress: |████████████████████████████████████████████████████████████████ (done)| 100%
+
+3. Setting up AutoML...
+Features: 20
+Target: target
+Training set: 788 rows
+Test set: 212 rows
+
+4. Running AutoML (this may take a few minutes)...
+AutoML progress: |                                                               |   0%
+17:31:54.219: Project: AutoML_1_20260103_173154
+17:31:54.221: 5-fold cross-validation will be used.
+17:31:54.222: Setting stopping tolerance adaptively based on the training frame: 0.035623524993954825
+17:31:54.222: Build control seed: 42
+17:31:54.224: training frame: Frame key: AutoML_1_20260103_173154_training_py_2_sid_8f96    cols: 21    rows: 788  chunks: 1    size: 127609  
+checksum: -4011942460767869912
+17:31:54.224: validation frame: NULL
+17:31:54.224: leaderboard frame: NULL
+17:31:54.224: blending frame: NULL
+17:31:54.225: response column: target
+17:31:54.225: fold column: null
+17:31:54.225: weights column: null
+17:31:54.237: AutoML: XGBoost is not available; skipping it.
+17:31:54.242: Loading execution steps: [{XGBoost : [def_2 (1g, 10w), def_1 (2g, 10w), def_3 (3g, 10w), grid_1 (4g, 90w), lr_search (7g, 30w)]}, {GLM : [def_1 (1g, 10w)]}, {DRF : [def_1 (2g, 10w), XRT (3g, 10w)]}, {GBM : [def_5 (1g, 10w), def_2 (2g, 10w), def_3 (2g, 10w), def_4 (2g, 10w), def_1 (3g, 10w), grid_1 (4g, 60w), lr_annealing (7g, 10w)]}, {DeepLearning : [def_1 (3g, 10w), grid_1 (4g, 30w), grid_2 (5g, 30w), grid_3 (5g, 30w)]}, {completion : [resume_best_grids (6g, 60w)]}, {StackedEnsemble : [monotonic (9g, 10w), best_of_family_xglm (10g, 10w), all_xglm 
+(10g, 10w)]}]
+17:31:54.269: Disabling Algo: XGBoost as requested by the user.
+17:31:54.270: AutoML job created: 2026.01.03 17:31:54.48
+17:31:54.270: AutoML build started: 2026.01.03 17:31:54.270
+17:31:54.286: AutoML: starting GLM_1_AutoML_1_20260103_173154 model training
+17:31:54.288: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model 
+instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |▌                                                              |   0%
+17:31:55.340: New leader: GLM_1_AutoML_1_20260103_173154, rmse: 0.3808671408273399
+17:31:55.348: AutoML: starting GBM_1_AutoML_1_20260103_173154 model training
+17:31:55.349: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model 
+instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |██▉                                                            |   4%
+17:31:58.250: New leader: GBM_1_AutoML_1_20260103_173154, rmse: 0.34488588035553225
+17:31:58.259: AutoML: starting DRF_1_AutoML_1_20260103_173154 model training
+17:31:58.261: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model 
+instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |████▌                                                          |   7%
+17:32:00.233: New leader: DRF_1_AutoML_1_20260103_173154, rmse: 0.30599975531658047
+17:32:00.236: AutoML: starting GBM_2_AutoML_1_20260103_173154 model training
+17:32:00.237: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model 
+instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |██████▉                                                        |  11%
+17:32:02.645: New leader: GBM_2_AutoML_1_20260103_173154, rmse: 0.28658863983332344
+17:32:02.647: AutoML: starting GBM_3_AutoML_1_20260103_173154 model training
+17:32:02.648: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model 
+instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |████████                                                       |  12%
+17:32:04.87: New leader: GBM_3_AutoML_1_20260103_173154, rmse: 0.2798791711220826
+17:32:04.90: AutoML: starting GBM_4_AutoML_1_20260103_173154 model training
+17:32:04.91: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |█████████▍                                                     |  15%
+17:32:05.617: New leader: GBM_4_AutoML_1_20260103_173154, rmse: 0.275010724060709
+17:32:05.619: AutoML: starting XRT_1_AutoML_1_20260103_173154 model training
+17:32:05.620: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model 
+instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |██████████▉                                                    |  17%
+17:32:07.98: AutoML: starting GBM_5_AutoML_1_20260103_173154 model training
+17:32:07.100: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model 
+instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |████████████▍                                                  |  19%
+17:32:08.647: AutoML: starting DeepLearning_1_AutoML_1_20260103_173154 model training
+17:32:08.648: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model 
+instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |██████████████▏                                                |  22%
+17:32:09.990: AutoML: starting GBM_grid_1_AutoML_1_20260103_173154 hyperparameter search
+
+AutoML progress: |███████████████▊                                               |  25%
+17:32:11.655: No base models, due to timeouts or the exclude_algos option. Skipping StackedEnsemble 'monotonic'.
+17:32:11.667: AutoML: starting StackedEnsemble_BestOfFamily_1_AutoML_1_20260103_173154 model training
+17:32:11.668: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model 
+instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |███████████████████                                            |  30%
+17:32:13.89: New leader: StackedEnsemble_BestOfFamily_1_AutoML_1_20260103_173154, rmse: 0.26846963621949127
+17:32:13.93: AutoML: starting StackedEnsemble_AllModels_1_AutoML_1_20260103_173154 model training
+17:32:13.95: _response param, We have detected that your response column has only 2 unique values (0/1). If you wish to train a binary model instead of a regression model, convert your target column to categorical before training.
+
+AutoML progress: |███████████████████████████████████████████████████████████████ (done)| 100%
+
+17:32:14.277: New leader: StackedEnsemble_AllModels_1_AutoML_1_20260103_173154, rmse: 0.26483437044861746
+17:32:14.278: Actual modeling steps: [{GLM : [def_1 (1g, 10w)]}, {GBM : [def_5 (1g, 10w)]}, {DRF : [def_1 (2g, 10w)]}, {GBM : [def_2 (2g, 10w), def_3 (2g, 10w), def_4 (2g, 10w)]}, {DRF : [XRT (3g, 10w)]}, {GBM : [def_1 (3g, 10w)]}, {DeepLearning : [def_1 (3g, 10w)]}, {GBM : [grid_1 (4g, 60w)]}, {StackedEnsemble : [best_of_family_xglm (10g, 10w), all_xglm (10g, 10w)]}]
+17:32:14.278: AutoML build stopped: 2026.01.03 17:32:14.278
+17:32:14.279: AutoML build done: built 10 models
+17:32:14.279: AutoML duration: 20.008 sec
+
+
+5. AutoML Results:
+
+Leaderboard (Top Models):
+model_id                                                     rmse        mse       mae     rmsle    mean_residual_deviance
+StackedEnsemble_AllModels_1_AutoML_1_20260103_173154     0.264834  0.0701372  0.194008  0.189965                 0.0701372
+StackedEnsemble_BestOfFamily_1_AutoML_1_20260103_173154  0.26847   0.0720759  0.198376  0.192488                 0.0720759
+GBM_4_AutoML_1_20260103_173154                           0.275011  0.0756309  0.206386  0.195943                 0.0756309
+GBM_3_AutoML_1_20260103_173154                           0.279879  0.0783324  0.2071    0.199064                 0.0783324
+GBM_grid_1_AutoML_1_20260103_173154_model_1              0.285093  0.081278   0.210656  0.202774                 0.081278
+GBM_2_AutoML_1_20260103_173154                           0.286589  0.082133   0.209665  0.203285                 0.082133
+GBM_5_AutoML_1_20260103_173154                           0.293831  0.0863369  0.216615  0.207506                 0.0863369
+DRF_1_AutoML_1_20260103_173154                           0.306     0.0936359  0.24769   0.217213                 0.0936359
+XRT_1_AutoML_1_20260103_173154                           0.312892  0.0979011  0.250543  0.220613                 0.0979011
+DeepLearning_1_AutoML_1_20260103_173154                  0.320525  0.102736   0.255039  0.230731                 0.102736
+[10 rows x 6 columns]
+
+
+Best Model: StackedEnsemble_AllModels_1_AutoML_1_20260103_173154
+
+6. Making predictions...
+stackedensemble prediction progress: |███████████████████████████████████████████ (done)| 100%
+Predictions sample:
+   predict
+0.913329
+0.873339
+1.0656
+0.0778608
+0.899466
+0.382046
+1.00821
+0.521312
+1.04077
+0.00351417
+[10 rows x 1 column]
+
+
+7. Model Performance:
+ModelMetricsRegressionGLM: stackedensemble
+** Reported on test data. **
+
+MSE: 0.0707107073273031
+RMSE: 0.2659148497683104
+MAE: 0.1886674389530271
+RMSLE: 0.1935603299636391
+Mean Residual Deviance: 0.0707107073273031
+R^2: 0.7151033590212181
+Null degrees of freedom: 211
+Residual degrees of freedom: 206
+Null deviance: 53.17662784405677
+Residual deviance: 14.990669953388256
+AIC: 54.00838479607652
+
+8. Shutting down H2O...
+H2O session _sid_8f96 closed.
+
+=== AutoML Complete ===
